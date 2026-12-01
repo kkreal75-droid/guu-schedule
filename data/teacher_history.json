@@ -131,7 +131,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5",
+    "b4-rsob-4",
     "m2-prk-1"
    ]
   },
@@ -533,7 +533,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5"
+    "b4-rsob-4"
    ]
   },
   "ashurbekov-r-a": {
@@ -867,10 +867,10 @@
     "b1-mb-mp-2",
     "b1-me-1",
     "b1-me-2",
-    "b1-mkt-2",
+    "b1-mkt-1",
     "b1-mm-1",
     "b1-mm-2",
-    "b1-msfi-3",
+    "b1-msfi-1",
     "b1-piu-1",
     "b1-pnb-1",
     "b1-predprinimatelstvo-1",
@@ -920,8 +920,8 @@
     "b1-marketing-2",
     "b1-me-1",
     "b1-me-2",
-    "b1-mkt-2",
-    "b1-msfi-3",
+    "b1-mkt-1",
+    "b1-msfi-1",
     "b1-piu-1",
     "b1-pnb-1",
     "b1-pu-2",
@@ -1061,6 +1061,7 @@
   "bogdanova-m-v": {
    "name": "Богданова М.В.",
    "subjects": [
+    "Разработка и презентация маркетинговых проектов",
     "Управление затратами на маркетинг"
    ],
    "groups": [
@@ -1094,7 +1095,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5",
+    "b4-rsob-4",
     "z3-marketing-1"
    ]
   },
@@ -1174,7 +1175,7 @@
     "Социологический мониторинг в спортивной и фитнес индустрии"
    ],
    "groups": [
-    "b1-msfi-3",
+    "b1-msfi-1",
     "b1-pu-1",
     "b2-msfi-3",
     "b2-pu-1",
@@ -1276,7 +1277,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5"
+    "b4-rsob-4"
    ]
   },
   "buhtoyarova-m-v": {
@@ -1579,8 +1580,8 @@
    "groups": [
     "b1-mb-mp-1",
     "b1-mb-mp-2",
-    "b1-mkt-2",
-    "b1-msfi-3"
+    "b1-mkt-1",
+    "b1-msfi-1"
    ]
   },
   "daitgadzhiev-g-m": {
@@ -1604,6 +1605,15 @@
     "b4-pu-4",
     "b4-pu-5",
     "b4-pu-6"
+   ]
+  },
+  "davletshina-l": {
+   "name": "Давлетшина Л.",
+   "subjects": [
+    "Формирование информационных ресурсов в бизнес-аналитике"
+   ],
+   "groups": [
+    "b2-bap-2"
    ]
   },
   "davletshina-l-a": {
@@ -1723,9 +1733,9 @@
     "b1-lucp-2",
     "b1-mb-mp-1",
     "b1-mb-mp-2",
-    "b1-mkt-2",
+    "b1-mkt-1",
     "b1-mo-1",
-    "b1-msfi-3",
+    "b1-msfi-1",
     "b2-mi-1",
     "b3-bm-1",
     "b3-lucp-1",
@@ -1877,7 +1887,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5",
+    "b4-rsob-4",
     "m1-prk-1",
     "m2-prk-1"
    ]
@@ -1919,7 +1929,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5",
+    "b4-rsob-4",
     "m1-prk-1"
    ]
   },
@@ -2111,7 +2121,7 @@
     "b4-marketing-1",
     "b4-marketing-2",
     "m1-cm-1",
-    "m1-mvt-2",
+    "m1-mvt-1",
     "z2-pu-1"
    ]
   },
@@ -2472,8 +2482,8 @@
     "b1-marketing-2",
     "b1-mb-mp-1",
     "b1-mb-mp-2",
-    "b1-mkt-2",
-    "b1-msfi-3",
+    "b1-mkt-1",
+    "b1-msfi-1",
     "b1-pnb-1",
     "b1-rcd-1",
     "b1-rsob-1",
@@ -2612,7 +2622,7 @@
     "b1-lucp-1",
     "b1-lucp-2",
     "b1-mb-mp-1",
-    "b1-mkt-2",
+    "b1-mkt-1",
     "b1-mo-1",
     "b1-mpb-1",
     "b1-mpb-2",
@@ -2665,7 +2675,6 @@
     "Инвестиционный анализ энергетических проектов",
     "Контроллинг и анализ финансово-экономической деятельности в энергетике",
     "Управление качеством в ТЭК",
-    "Экономика и управление инвестициями в энергетике",
     "Экономика отраслей НГК"
    ],
    "groups": [
@@ -2736,8 +2745,8 @@
    "groups": [
     "b1-bm-1",
     "b1-marketing-2",
-    "b1-mkt-2",
-    "b1-msfi-3",
+    "b1-mkt-1",
+    "b1-msfi-1",
     "b1-pu-1"
    ]
   },
@@ -2751,7 +2760,7 @@
     "m1-cm-1",
     "m1-ctgku-1",
     "m1-eipees-1",
-    "m1-mvt-2",
+    "m1-mvt-1",
     "m1-pepb-1",
     "m1-prk-1",
     "m1-uct-1",
@@ -3126,7 +3135,7 @@
     "b4-pnb-1",
     "b4-pnb-2",
     "b4-rcd-1",
-    "b4-rsob-5"
+    "b4-rsob-4"
    ]
   },
   "izmaylov-r-r": {
@@ -3367,7 +3376,7 @@
    ],
    "groups": [
     "m1-mmbm-dot-1",
-    "m1-mvt-2",
+    "m1-mvt-1",
     "m2-pkb-3"
    ]
   },
@@ -3532,7 +3541,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5"
+    "b4-rsob-4"
    ]
   },
   "kondrateva-g-b": {
@@ -3686,11 +3695,11 @@
     "b1-mb-mp-1",
     "b1-mb-mp-2",
     "b1-mi-1",
-    "b1-mkt-2",
+    "b1-mkt-1",
     "b1-mm-1",
     "b1-mm-2",
     "b1-mo-1",
-    "b1-msfi-3",
+    "b1-msfi-1",
     "b1-predprinimatelstvo-1",
     "b1-ubb-1",
     "b1-up-1-iom",
@@ -3925,7 +3934,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5"
+    "b4-rsob-4"
    ]
   },
   "kramarenko-i-v": {
@@ -4048,7 +4057,7 @@
     "Технология создания экранного образа"
    ],
    "groups": [
-    "b1-mkt-2",
+    "b1-mkt-1",
     "b2-mkt-2",
     "m2-pti-1"
    ]
@@ -4076,8 +4085,8 @@
     "b1-grb-mp-1",
     "b1-mb-mp-1",
     "b1-mb-mp-2",
-    "b1-mkt-2",
-    "b1-msfi-3",
+    "b1-mkt-1",
+    "b1-msfi-1",
     "b1-up-1",
     "b1-up-2",
     "b2-gmu-1",
@@ -5396,7 +5405,7 @@
    "groups": [
     "b4-pnb-1",
     "b4-pnb-2",
-    "m1-mvt-2",
+    "m1-mvt-1",
     "m2-cm-1"
    ]
   },
@@ -5429,7 +5438,7 @@
     "b4-mo-1",
     "b4-tb-1",
     "m1-cm-1",
-    "m1-mvt-2",
+    "m1-mvt-1",
     "m1-sub-1",
     "m2-uur-1"
    ]
@@ -6484,9 +6493,9 @@
     "b1-me-1",
     "b1-me-2",
     "b1-mi-1",
-    "b1-mkt-2",
+    "b1-mkt-1",
     "b1-mo-1",
-    "b1-msfi-3",
+    "b1-msfi-1",
     "b1-pu-1",
     "b1-sud-1",
     "b2-gmu-1",
@@ -6518,7 +6527,7 @@
     "b1-mm-2",
     "b1-mpb-1",
     "b1-mpb-2",
-    "b1-msfi-3",
+    "b1-msfi-1",
     "b1-pnb-1",
     "b1-predprinimatelstvo-1",
     "b1-rcd-1",
@@ -6565,7 +6574,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5",
+    "b4-rsob-4",
     "m2-cm-1",
     "m2-prk-1",
     "z5-marketing-1"
@@ -6948,8 +6957,8 @@
     "Математика"
    ],
    "groups": [
-    "b1-mkt-2",
-    "b1-msfi-3"
+    "b1-mkt-1",
+    "b1-msfi-1"
    ]
   },
   "silina-s-a": {
@@ -7277,10 +7286,10 @@
     "b1-itsa-1",
     "b1-mb-mp-1",
     "b1-mb-mp-2",
-    "b1-mkt-2",
+    "b1-mkt-1",
     "b1-mm-1",
     "b1-mm-2",
-    "b1-msfi-3",
+    "b1-msfi-1",
     "b1-piu-1",
     "b1-predprinimatelstvo-1",
     "b1-pu-1",
@@ -7481,8 +7490,8 @@
     "b1-marketing-2",
     "b1-mb-mp-1",
     "b1-mb-mp-2",
-    "b1-mkt-2",
-    "b1-msfi-3",
+    "b1-mkt-1",
+    "b1-msfi-1",
     "b1-pu-1",
     "b1-su-1",
     "b3-spvr-1",
@@ -7618,7 +7627,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5",
+    "b4-rsob-4",
     "z4-marketing-1"
    ]
   },
@@ -7909,7 +7918,7 @@
     "b2-marketing-3",
     "b4-cmk-1",
     "b4-cmk-2",
-    "m1-mvt-2",
+    "m1-mvt-1",
     "m1-prk-1"
    ]
   },
@@ -7943,6 +7952,7 @@
     "b2-up-1",
     "b4-pu-3",
     "b4-pu-4",
+    "b4-pu-6",
     "z2-gmu-1"
    ]
   },
@@ -8124,7 +8134,7 @@
     "b4-rsob-1",
     "b4-rsob-2",
     "b4-rsob-3",
-    "b4-rsob-5",
+    "b4-rsob-4",
     "m2-prk-1"
    ]
   },
@@ -8314,11 +8324,11 @@
     "b1-marketing-2",
     "b1-mb-mp-1",
     "b1-mi-1",
-    "b1-mkt-2",
+    "b1-mkt-1",
     "b1-mo-1",
     "b1-mpb-1",
     "b1-mpb-2",
-    "b1-msfi-3",
+    "b1-msfi-1",
     "b1-pnb-1",
     "b1-pu-1",
     "b1-rcd-1",
