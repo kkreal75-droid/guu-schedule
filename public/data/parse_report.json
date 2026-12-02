@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T19:18:38+03:00",
+ "generated_at": "2026-12-02T03:32:06+03:00",
  "files": [
   {
    "key": "schedule:1 курс бакалавриат офо",
@@ -138,11 +138,12 @@
    "text": "расписание осенний семестр 1 курс",
    "section": "аспирантура",
    "url": "https://guu.ru/wp-content/uploads/Расписание-осенний-семестр-1-курс-2.xlsx",
-   "sha256": "6c97b28aa272be9d69cbb629aff3837863c6dcfb9bf43ff071cdf68231496b6c",
-   "status": "ok",
-   "groups": 21,
-   "lessons": 117,
-   "prev_groups": 21
+   "sha256": null,
+   "status": "error",
+   "groups": 0,
+   "lessons": 0,
+   "prev_groups": 21,
+   "note": "не скачался"
   },
   {
    "key": "session:сессия 1 курс бакалавриат офо",
@@ -584,13 +585,6 @@
    "kind": "schedule",
    "groups": 17,
    "lessons": 83
-  },
-  {
-   "file": "Расписание-осенний-семестр-1-курс-2.xlsx",
-   "sheet": "1 курс",
-   "kind": "schedule",
-   "groups": 21,
-   "lessons": 117
   },
   {
    "file": "Сессия-1-курс-бакалавриат-ОФО-1-1-1.xlsx",
