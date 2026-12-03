@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T05:20:11+03:00",
+ "generated_at": "2026-12-03T12:50:13+03:00",
  "files": [
   {
    "key": "schedule:1 курс бакалавриат офо",
@@ -21,12 +21,11 @@
    "text": "1-5 курс бакалавриат озфо",
    "section": "бакалавриат",
    "url": "https://guu.ru/wp-content/uploads/1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
-   "sha256": null,
-   "status": "error",
-   "groups": 0,
-   "lessons": 0,
-   "prev_groups": 38,
-   "note": "не скачался"
+   "sha256": "bdbad696e208e1bf769f9eaafb482c5660b351ea53aaa8b8a567d8965968db43",
+   "status": "ok",
+   "groups": 38,
+   "lessons": 680,
+   "prev_groups": 38
   },
   {
    "key": "schedule:2 курс бакалавриат офо",
@@ -192,18 +191,12 @@
    "text": "сессия 3 курс бакалавриат офо",
    "section": "бакалавриат",
    "url": "https://guu.ru/wp-content/uploads/Сессия-3-курс-бакалавриат-ОФО-1-1.xlsx",
-   "sha256": "1bfa7ff6e74c46a1121e28ed808680828d5c4c46a5671c7f959c67657b07f1d5",
-   "status": "ok",
-   "groups": 49,
-   "lessons": 473,
+   "sha256": null,
+   "status": "error",
+   "groups": 0,
+   "lessons": 0,
    "prev_groups": 49,
-   "year": "2026/2027",
-   "dates": [
-    "2026-12-21",
-    "2027-01-28"
-   ],
-   "season": "зимняя",
-   "archive": false
+   "note": "не скачался"
   },
   {
    "key": "session:сессия 4 курс бакалавриат офо",
@@ -361,6 +354,41 @@
    "kind": "schedule",
    "groups": 14,
    "lessons": 647
+  },
+  {
+   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
+   "sheet": "ОЗФО 1 курс",
+   "kind": "schedule",
+   "groups": 6,
+   "lessons": 169
+  },
+  {
+   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
+   "sheet": "ОЗФО 2 курс",
+   "kind": "schedule",
+   "groups": 7,
+   "lessons": 112
+  },
+  {
+   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
+   "sheet": "ОЗФО 3 курс",
+   "kind": "schedule",
+   "groups": 7,
+   "lessons": 137
+  },
+  {
+   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
+   "sheet": "ОЗФО 4 курс",
+   "kind": "schedule",
+   "groups": 9,
+   "lessons": 140
+  },
+  {
+   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
+   "sheet": "ОЗФО 5 курс",
+   "kind": "schedule",
+   "groups": 9,
+   "lessons": 122
   },
   {
    "file": "2-курс-бакалавриат-ОФО-3-1-2.xlsx",
@@ -620,38 +648,6 @@
    "kind": "session",
    "groups": 16,
    "items": 144,
-   "title": "зимней зачетно-экзаменационной сессии 2026/2027"
-  },
-  {
-   "file": "Сессия-3-курс-бакалавриат-ОФО-1-1.xlsx",
-   "sheet": "ИОМ 3 курс",
-   "kind": "session",
-   "groups": 10,
-   "items": 94,
-   "title": "зимней зачетно-экзаменационной сессии 2026/2027"
-  },
-  {
-   "file": "Сессия-3-курс-бакалавриат-ОФО-1-1.xlsx",
-   "sheet": "ИУПСиБК, ИИС 3 курс",
-   "kind": "session",
-   "groups": 16,
-   "items": 138,
-   "title": "зимней зачетно-экзаменационной сессии 2026/2027"
-  },
-  {
-   "file": "Сессия-3-курс-бакалавриат-ОФО-1-1.xlsx",
-   "sheet": "ИМ 3 курс",
-   "kind": "session",
-   "groups": 10,
-   "items": 122,
-   "title": "зимней зачетно-экзаменационной сессии 2026/2027"
-  },
-  {
-   "file": "Сессия-3-курс-бакалавриат-ОФО-1-1.xlsx",
-   "sheet": "ИЭиФ 3 курс",
-   "kind": "session",
-   "groups": 13,
-   "items": 119,
    "title": "зимней зачетно-экзаменационной сессии 2026/2027"
   },
   {
@@ -979,7 +975,7 @@
   "groups": 375,
   "teachers": 572,
   "rooms": 183,
-  "sessions": 217,
+  "sessions": 168,
   "by_level": [
    {
     "level": "бакалавриат",
