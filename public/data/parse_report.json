@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T22:10:55+03:00",
+ "generated_at": "2026-12-03T05:20:11+03:00",
  "files": [
   {
    "key": "schedule:1 курс бакалавриат офо",
@@ -21,11 +21,12 @@
    "text": "1-5 курс бакалавриат озфо",
    "section": "бакалавриат",
    "url": "https://guu.ru/wp-content/uploads/1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
-   "sha256": "bdbad696e208e1bf769f9eaafb482c5660b351ea53aaa8b8a567d8965968db43",
-   "status": "ok",
-   "groups": 38,
-   "lessons": 680,
-   "prev_groups": 38
+   "sha256": null,
+   "status": "error",
+   "groups": 0,
+   "lessons": 0,
+   "prev_groups": 38,
+   "note": "не скачался"
   },
   {
    "key": "schedule:2 курс бакалавриат офо",
@@ -360,41 +361,6 @@
    "kind": "schedule",
    "groups": 14,
    "lessons": 647
-  },
-  {
-   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
-   "sheet": "ОЗФО 1 курс",
-   "kind": "schedule",
-   "groups": 6,
-   "lessons": 169
-  },
-  {
-   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
-   "sheet": "ОЗФО 2 курс",
-   "kind": "schedule",
-   "groups": 7,
-   "lessons": 112
-  },
-  {
-   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
-   "sheet": "ОЗФО 3 курс",
-   "kind": "schedule",
-   "groups": 7,
-   "lessons": 137
-  },
-  {
-   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
-   "sheet": "ОЗФО 4 курс",
-   "kind": "schedule",
-   "groups": 9,
-   "lessons": 140
-  },
-  {
-   "file": "1-5-курс-бакалавриат-ОЗФО-4-1-2.xlsx",
-   "sheet": "ОЗФО 5 курс",
-   "kind": "schedule",
-   "groups": 9,
-   "lessons": 122
   },
   {
    "file": "2-курс-бакалавриат-ОФО-3-1-2.xlsx",
