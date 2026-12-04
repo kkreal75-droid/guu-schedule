@@ -140,14 +140,6 @@
    "lessons": 6,
    "parsed_at": "2026-10-20T15:24:40+03:00",
    "archive": true
-  },
-  "session:расписание сессии 2 курс": {
-   "name": "Расписание-сессии-2-курс.xlsx",
-   "sha256": "1aa3f84451efeb815ef48c5f13a8be6053f353eac1f5fc6ea3c39a160cf7520f",
-   "groups": 19,
-   "lessons": 57,
-   "parsed_at": "2026-10-20T15:24:40+03:00",
-   "archive": true
   }
  }
 }
