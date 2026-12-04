@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-01T19:18:38+03:00",
- "source_file": "1-курс-бакалавриат-ОФО-9-1-1.xlsx",
- "source_sha256": "15fa485b5f7ccc0ef1f1f76172f86cee0f7b6917af177adb462aab5852fc19c7",
+ "updated_at": "2026-12-04T14:46:37+03:00",
+ "source_file": "1-курс-бакалавриат-ОФО-10-1-1.xlsx",
+ "source_sha256": "12ceda3cdd1f9c802d92b60c4c43558d8b19dfbc18a7393b02c7d38d11c346fe",
  "semester_start": "2026-08-31",
  "groups": [
   "МБ(МП) 1-1",
@@ -989,7 +989,7 @@
     15
    ],
    "teacher": "Бабич А.",
-   "room": null
+   "room": "У-317"
   },
   {
    "group": "МБ(МП) 1-2",
@@ -1072,7 +1072,7 @@
     15
    ],
    "teacher": "Бабич А.",
-   "room": null
+   "room": "У-317"
   },
   {
    "group": "МБ(МП) 1-2",
