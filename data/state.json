@@ -99,7 +99,8 @@
    "groups": 49,
    "lessons": 463,
    "parsed_at": "2026-12-04T15:39:26+03:00",
-   "archive": false
+   "archive": false,
+   "failures": 1
   },
   "session:сессия 4 курс бакалавриат офо": {
    "name": "Сессия-4-курс-бакалавриат-ОФО-2-2.xlsx",
