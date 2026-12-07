@@ -12,24 +12,21 @@
    "sha256": "bdbad696e208e1bf769f9eaafb482c5660b351ea53aaa8b8a567d8965968db43",
    "groups": 38,
    "lessons": 680,
-   "parsed_at": "2026-12-01T19:18:38+03:00",
-   "failures": 1
+   "parsed_at": "2026-12-01T19:18:38+03:00"
   },
   "schedule:2 курс бакалавриат офо": {
    "name": "2-курс-бакалавриат-ОФО-4-1-2.xlsx",
    "sha256": "42da80cfb28285b4dce43dfc6cfd0ade0f9e1e2bf1872eabb8be2637e4999537",
    "groups": 66,
    "lessons": 2185,
-   "parsed_at": "2026-12-04T14:46:37+03:00",
-   "failures": 1
+   "parsed_at": "2026-12-04T14:46:37+03:00"
   },
   "schedule:3 курс бакалавриат офо": {
    "name": "3-курс-бакалавриат-ОФО-11-1-1.xlsx",
    "sha256": "7128cf58ec32858f4c6cd170b30fbc43067ee801a3db5ccc115281fdb218aa87",
    "groups": 58,
    "lessons": 1898,
-   "parsed_at": "2026-12-04T14:46:37+03:00",
-   "failures": 1
+   "parsed_at": "2026-12-04T14:46:37+03:00"
   },
   "schedule:4 курс бакалавриат офо": {
    "name": "4-курс-бакалавриат-ОФО-10-1-1.xlsx",
