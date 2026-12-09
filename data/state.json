@@ -139,7 +139,8 @@
    "groups": 1,
    "lessons": 6,
    "parsed_at": "2026-10-20T15:24:40+03:00",
-   "archive": true
+   "archive": true,
+   "failures": 1
   }
  }
 }
