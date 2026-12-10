@@ -61,8 +61,7 @@
    "sha256": "fa0464ad0d8f5f1b7edba00f8388f233be5e8c3fcb955d015bf93f6b9e6bb2aa",
    "groups": 1,
    "lessons": 22,
-   "parsed_at": "2026-10-20T15:24:40+03:00",
-   "failures": 1
+   "parsed_at": "2026-10-20T15:24:40+03:00"
   },
   "schedule:расписание осенний семестр 3 курс": {
    "name": "Расписание-3-курс.xlsx",
