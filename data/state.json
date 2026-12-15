@@ -115,7 +115,8 @@
    "groups": 38,
    "lessons": 278,
    "parsed_at": "2026-12-10T13:04:53+03:00",
-   "archive": false
+   "archive": false,
+   "failures": 1
   },
   "session:сессия 1-2 курс магистратура офо": {
    "name": "Сессия-1-2-курс-магистратура-ОФО-5-1.xlsx",
