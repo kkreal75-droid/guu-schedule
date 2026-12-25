@@ -124,5 +124,60 @@ class UpdateKeepsCounter(unittest.TestCase):
             self.assertEqual(entry["sha256"], hashlib.sha256(body).hexdigest())
 
 
+class KeepActiveSession(unittest.TestCase):
+    """Защита от удаления активной сессии, если guu.ru убрал файлы со страницы /student/session/."""
+
+    def test_keeps_active_session_when_site_empty(self):
+        status = {
+            "updated_at": "2026-12-17T17:46:55+03:00",
+            "current_year": "2026/2027",
+            "semester_start": "2026-08-31",
+            "groups": ["b1-rsob-2"],
+            "files": [{"name": "Сессия-1-курс-бакалавриат-ОФО-3-1.xlsx", "url": "https://guu.ru/x.xlsx",
+                       "year": "2026/2027", "season": "зимняя", "dates": ["2026-12-21", "2099-01-29"], "archive": False}],
+            "page": "зимняя сессия 2026/27",
+        }
+        self.assertTrue(update.active_session_status(status, "2026-12-25"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "public" / "data"
+            (out / "session").mkdir(parents=True)
+            (root / "data").mkdir(parents=True)
+            sess_file = out / "session" / "b1-rsob-2.json"
+            sess_file.write_text(json.dumps({"id": "b1-rsob-2", "name": "РСОБ 1-2", "title": "Зимняя сессия", "items": []}))
+            (out / "session_status.json").write_text(json.dumps(status))
+            saved = {k: getattr(update, k) for k in ("OUT", "STATE_FILE", "IDS_FILE", "HISTORY_FILE",
+                                                     "LEGACY_FILE", "OVERRIDES_FILE", "DOC_CACHE", "warn")}
+            try:
+                update.OUT = out
+                update.STATE_FILE = root / "data" / "state.json"
+                update.IDS_FILE = root / "data" / "group_ids.json"
+                update.HISTORY_FILE = root / "data" / "teacher_history.json"
+                update.LEGACY_FILE = root / "schedule.json"
+                update.OVERRIDES_FILE = root / "overrides.json"
+                update.DOC_CACHE = root / "data" / "doc-cache"
+                update.warn = lambda message: None
+                update.build([], {}, {"files": {}}, False)
+            finally:
+                for k, v in saved.items():
+                    setattr(update, k, v)
+            self.assertTrue(sess_file.exists(), "файл активной сессии не должен удаляться")
+            new_status = json.loads((out / "session_status.json").read_text())
+            self.assertTrue(new_status.get("removed_from_site"))
+            self.assertEqual(new_status.get("groups"), ["b1-rsob-2"])
+            report = json.loads((out / "parse_report.json").read_text())
+            self.assertEqual(report["summary"]["sessions"], 1)
+            alerts = json.loads((out / "alerts.json").read_text())["alerts"]
+            self.assertTrue(any("нет файлов сессии" in a["text"] for a in alerts))
+
+    def test_past_session_is_not_active(self):
+        status = {
+            "groups": ["b1-rsob-2"],
+            "files": [{"name": "Сессия-1-курс-бакалавриат-ОФО-3-1.xlsx", "url": "https://guu.ru/x.xlsx",
+                       "year": "2025/2026", "season": "зимняя", "dates": ["2025-12-21", "2026-01-29"], "archive": False}],
+        }
+        self.assertFalse(update.active_session_status(status, "2026-12-25"))
+
+
 if __name__ == "__main__":
     unittest.main()

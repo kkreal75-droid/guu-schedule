@@ -234,6 +234,8 @@ export const EN: Record<string, string> = {
   "Google и iPhone обновляют подписки сами: Google — бывает, что и раз в сутки. Срочные изменения смотрите в боте.": "Google and iPhone refresh subscriptions on their own; Google sometimes only once a day. Check the bot for urgent changes.",
   "Не получилось загрузить расписание сессии. Проверьте интернет.": "Couldn't load the exam schedule. Check your internet connection.",
   "Сейчас на странице сессии guu.ru — прошлогодняя сессия. Её группы уже на следующем курсе, поэтому здесь она не показывается.": "The guu.ru exam page currently shows last year's exams. Those groups have moved up a year, so they aren't shown here.",
+  "ГУУ убрал файлы сессии с сайта — показана последняя сохранённая копия. Возможные переносы уточняй в деканате или у старосты.":
+    "GUU removed session files from its website — showing the last saved copy. Check any rescheduling with your dean's office or class rep.",
   "Источник: {url}": "Source: {url}",
   "Не получилось загрузить список. Проверь интернет.": "Couldn't load the list. Check your internet connection.",
   "архив {year}": "archive {year}",

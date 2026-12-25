@@ -948,6 +948,22 @@ def academic_year_now() -> str:
     return f"{y}/{y + 1}"
 
 
+def active_session_status(status: dict | None, today: str) -> bool:
+    """True, если в session_status.json сохранена ещё не прошедшая (активная) сессия."""
+    if not isinstance(status, dict) or not status.get("groups"):
+        return False
+    for f in status.get("files") or []:
+        if (
+            isinstance(f, dict)
+            and not f.get("archive")
+            and isinstance(f.get("dates"), list)
+            and len(f["dates"]) >= 2
+            and str(f["dates"][-1]) >= today
+        ):
+            return True
+    return False
+
+
 def build(sources: list[Source], contents: dict[str, bytes], state: dict, force: bool) -> tuple[bool, str, bool, list[str]]:
     """Возвращает (что-то поменялось, сообщение для коммита, нужен LibreOffice, группы с изменившимися парами)."""
     now = datetime.now(MSK).isoformat(timespec="seconds")
@@ -1119,41 +1135,56 @@ def build(sources: list[Source], contents: dict[str, bytes], state: dict, force:
     #    а по совпадению имени («МБ(МП) 1-1») новая группа получила бы сессию чужого потока.
     current_year = academic_year_now()
     semester_start = SEMESTER_START.isoformat()
+    prev_session_status = load_json(OUT / "session_status.json", {}) or {}
+    today_iso = datetime.now(MSK).date().isoformat()
+    keep_prev_session = not any(s.kind == "session" for s in sources) and active_session_status(prev_session_status, today_iso)
     by_key = {group_key(entry_info(e)): e["id"] for e in entries}
     session_out: dict[str, dict] = {}
+    existing_sessions: set[str] = set()
     session_skipped = Counter()
     file_info: dict[str, dict] = {}
-    for src_key, sgs in sessions.items():
-        dates = sorted(i["date"] for sg in sgs for i in sg.items)
-        years = Counter(sg.academic_year for sg in sgs)
-        info = file_info[src_key] = {"year": years.most_common(1)[0][0] if years else None,
-                                     "dates": [dates[0], dates[-1]] if dates else None,
-                                     "season": session_season(dates), "published": 0}
-        for sg in sgs:
-            first = min((i["date"] for i in sg.items), default=None)
-            if sg.academic_year != current_year or not first or first < semester_start:
-                session_skipped[sg.academic_year] += 1
-                continue
-            gid = by_key.get(group_key(sg.info))
-            if not gid:
-                report["warnings"].append(f"сессия: нет такой группы в расписании — {sg.info.where}")
-                continue
-            current = session_out.setdefault(gid, {"id": gid, "name": names[gid], "title": sg.title, "items": []})
-            current["items"] += sg.items
-            info["published"] += 1
-    if session_skipped:
-        report["warnings"].append(
-            "сессия прошлого учебного года — архив, группам не показывается (её группы уже на следующем курсе): "
-            + ", ".join(f"{y} — {n} групп" for y, n in sorted(session_skipped.items())))
-    for e in entries:
-        e["session"] = e["id"] in session_out
-    for entry in report["files"]:
-        if entry["key"] in file_info:
-            info = file_info[entry["key"]]
-            entry.update({"year": info["year"], "dates": info["dates"], "season": info["season"],
-                          "archive": info["published"] == 0})
-            if new_state["files"].get(entry["key"]):  # архив сессии — без тревог, даже если не скачается
-                new_state["files"][entry["key"]]["archive"] = entry["archive"]
+    if keep_prev_session:
+        existing_session_paths = sorted((OUT / "session").glob("*.json")) if (OUT / "session").exists() else []
+        existing_sessions = {p.stem for p in existing_session_paths}
+        for p in existing_session_paths:
+            writer.kept.add(p)
+        for e in entries:
+            e["session"] = e["id"] in existing_sessions
+        note_text = "На guu.ru/student/session/ нет файлов сессии — оставлена последняя сохранённая копия."
+        report["warnings"].append(note_text)
+        alert(note_text)
+    else:
+        for src_key, sgs in sessions.items():
+            dates = sorted(i["date"] for sg in sgs for i in sg.items)
+            years = Counter(sg.academic_year for sg in sgs)
+            info = file_info[src_key] = {"year": years.most_common(1)[0][0] if years else None,
+                                         "dates": [dates[0], dates[-1]] if dates else None,
+                                         "season": session_season(dates), "published": 0}
+            for sg in sgs:
+                first = min((i["date"] for i in sg.items), default=None)
+                if sg.academic_year != current_year or not first or first < semester_start:
+                    session_skipped[sg.academic_year] += 1
+                    continue
+                gid = by_key.get(group_key(sg.info))
+                if not gid:
+                    report["warnings"].append(f"сессия: нет такой группы в расписании — {sg.info.where}")
+                    continue
+                current = session_out.setdefault(gid, {"id": gid, "name": names[gid], "title": sg.title, "items": []})
+                current["items"] += sg.items
+                info["published"] += 1
+        if session_skipped:
+            report["warnings"].append(
+                "сессия прошлого учебного года — архив, группам не показывается (её группы уже на следующем курсе): "
+                + ", ".join(f"{y} — {n} групп" for y, n in sorted(session_skipped.items())))
+        for e in entries:
+            e["session"] = e["id"] in session_out
+        for entry in report["files"]:
+            if entry["key"] in file_info:
+                info = file_info[entry["key"]]
+                entry.update({"year": info["year"], "dates": info["dates"], "season": info["season"],
+                              "archive": info["published"] == 0})
+                if new_state["files"].get(entry["key"]):  # архив сессии — без тревог, даже если не скачается
+                    new_state["files"][entry["key"]]["archive"] = entry["archive"]
 
     # 5б. языковой блок потока: «Иностранный язык…» без преподавателя или с местом «ЛК, 6 этаж» стоит одинаково
     #     у многих групп в нескольких окнах, а студент ходит только в одно (подгруппа по уровню). Такие пары
@@ -1204,10 +1235,11 @@ def build(sources: list[Source], contents: dict[str, bytes], state: dict, force:
     calendar = {"updated_at": now, "year": current_year, "semester_start": semester_start, "study": study}
     writer.write(OUT / "calendar.json", dump(stable(OUT / "calendar.json", calendar)))
 
-    for gid, body in session_out.items():
-        body["items"].sort(key=lambda i: (i["date"], i["start"] or ""))
-        writer.write(OUT / "session" / f"{gid}.json", dump(body))
-    writer.prune(OUT / "session")
+    if not keep_prev_session:
+        for gid, body in session_out.items():
+            body["items"].sort(key=lambda i: (i["date"], i["start"] or ""))
+            writer.write(OUT / "session" / f"{gid}.json", dump(body))
+        writer.prune(OUT / "session")
 
     # 7. преподаватели и аудитории
     teachers: dict[str, dict] = {}
@@ -1284,13 +1316,17 @@ def build(sources: list[Source], contents: dict[str, bytes], state: dict, force:
     writer.write(OUT / "groups.json", dump(stable(OUT / "groups.json", groups_json)))
 
     # что сейчас на странице сессии guu.ru — подпись в «Документах» и рассылка ботом (session.ts)
-    session_files = [{"name": e["name"], "url": e["url"], "year": e.get("year"), "season": e.get("season"),
-                      "dates": e.get("dates"), "archive": e.get("archive", True)}
-                     for e in report["files"] if e["kind"] == "session" and e["status"] == "ok"]
-    session_status = {"updated_at": now, "current_year": current_year, "semester_start": semester_start,
-                      "groups": sorted(session_out), "files": session_files,
-                      "page": session_page_label(session_files, current_year)}
-    writer.write(OUT / "session_status.json", dump(stable(OUT / "session_status.json", session_status)))
+    if keep_prev_session:
+        session_status = {**prev_session_status, "groups": sorted(existing_sessions), "removed_from_site": True}
+        writer.write(OUT / "session_status.json", dump(session_status))
+    else:
+        session_files = [{"name": e["name"], "url": e["url"], "year": e.get("year"), "season": e.get("season"),
+                          "dates": e.get("dates"), "archive": e.get("archive", True)}
+                         for e in report["files"] if e["kind"] == "session" and e["status"] == "ok"]
+        session_status = {"updated_at": now, "current_year": current_year, "semester_start": semester_start,
+                          "groups": sorted(session_out), "files": session_files,
+                          "page": session_page_label(session_files, current_year)}
+        writer.write(OUT / "session_status.json", dump(stable(OUT / "session_status.json", session_status)))
 
     summary = Counter((e["level"], e["form"], e["course"]) for e in entries)
     level_names = {"bachelor": "бакалавриат", "master": "магистратура", "postgrad": "аспирантура"}
@@ -1298,7 +1334,7 @@ def build(sources: list[Source], contents: dict[str, bytes], state: dict, force:
         "groups": len(entries),
         "teachers": len(index),
         "rooms": len(room_out),
-        "sessions": len(session_out),
+        "sessions": len(existing_sessions) if keep_prev_session else len(session_out),
         "by_level": [{"level": level_names[l], "form": "ОЗФО" if f == "ozfo" else "ОФО", "course": c, "groups": n}
                      for (l, f, c), n in sorted(summary.items())],
     }

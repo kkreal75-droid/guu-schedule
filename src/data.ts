@@ -78,10 +78,12 @@ export type SessionFile = { id: string; name: string; title: string; items: Sess
 
 // Что сейчас на странице сессии guu.ru (update.py): page — «весенняя сессия прошлого года» / «зимняя сессия 2026/27»
 export type SessionStatus = {
+  updated_at?: string
   current_year: string
   groups: string[] // у кого опубликована сессия текущего учебного года
   files: { name: string; url: string; year: string | null; season: string | null; dates: [string, string] | null; archive: boolean }[]
   page: string | null
+  removed_from_site?: boolean
 }
 export const loadSessionStatus = cachedList<SessionStatus>('session_status.json', 'session_status')
 

@@ -4,7 +4,7 @@ import { Section } from '../components/Section'
 import type { Period } from '../../shared/calendar-core'
 import { isoFromDay } from '../../shared/schedule-core'
 import { groupCalendar, periodTitle, sourceTitle } from '../academic'
-import { loadSession, loadSessionStatus, type SessionFile, type SessionItem } from '../data'
+import { loadSession, loadSessionStatus, type SessionFile, type SessionItem, type SessionStatus } from '../data'
 import { formatDate, formatDays, weekdayShort } from '../format'
 import { dayFromIso, groupName, moscowNow } from '../schedule'
 import { t } from '../i18n'
@@ -77,7 +77,7 @@ const upcoming = (day: number) => {
 // начала семестра). Прошлогодние файлы guu.ru — архив другого потока, группам не показываются.
 export function SessionPage({ group }: { group: string }) {
   const [state, setState] = useState<{ file: SessionFile | null } | 'loading' | 'error'>('loading')
-  const [page, setPage] = useState<string | null>(null)
+  const [status, setStatus] = useState<SessionStatus | null>(null)
   const [plan, setPlan] = useState<Period[] | null>(null)
   useEffect(() => {
     let alive = true
@@ -86,7 +86,7 @@ export function SessionPage({ group }: { group: string }) {
       (file) => alive && setState({ file }),
       () => alive && setState('error'),
     )
-    loadSessionStatus().then((s) => alive && setPage(s.page), () => {})
+    loadSessionStatus().then((s) => alive && setStatus(s), () => {})
     return () => {
       alive = false
     }
@@ -94,6 +94,7 @@ export function SessionPage({ group }: { group: string }) {
 
   if (state === 'loading') return <p className="lead">{t('Загружаю…')}</p>
   if (state === 'error') return <p className="lead">{t('Не получилось загрузить расписание сессии. Проверьте интернет.')}</p>
+  const page = status?.page ?? null
   if (!state.file) {
     const waiting = upcoming(moscowNow().day)
     return (
@@ -110,12 +111,15 @@ export function SessionPage({ group }: { group: string }) {
   }
   const today = moscowNow().day
   const items = state.file.items
+  const note = status?.removed_from_site
+    ? t('ГУУ убрал файлы сессии с сайта — показана последняя сохранённая копия. Возможные переносы уточняй в деканате или у старосты.')
+    : undefined
   return (
     <>
       <p className="page-lead">
         {state.file.title} · {groupName(group)}
       </p>
-      <Section>
+      <Section footer={note}>
         {items.map((item, i) => (
           <Item key={i} item={item} past={dayFromIso(item.until ?? item.date) < today} />
         ))}

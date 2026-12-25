@@ -7,7 +7,7 @@ import { systemBroadcast } from './broadcast'
 import { tr } from './i18n'
 import { sendMessage } from './telegram'
 
-type Status = { current_year: string; groups: string[] }
+type Status = { current_year: string; groups: string[]; removed_from_site?: boolean }
 
 const KEY = 'session-notified'
 const TEXT = '📚 Опубликовано расписание сессии — смотри в приложении'
@@ -20,7 +20,7 @@ export async function notifySessions(env: Env): Promise<number> {
   if (res.status === 404) return 1 // сайт ещё без файла
   if (!res.ok) throw new Error(`session_status.json: HTTP ${res.status}`)
   const status = (await res.json()) as Status
-  if (!status.groups?.length) return 1
+  if (!status.groups?.length || status.removed_from_site) return 1
   const saved = await env.KV.get<{ year: string; groups: string[] }>(KEY, 'json')
   const known = new Set(saved?.year === status.current_year ? saved.groups : [])
   const fresh = status.groups.filter((g) => normalizeGroup(g) === g && !known.has(g))

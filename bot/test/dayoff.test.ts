@@ -33,10 +33,17 @@ const extrasWith = (edits: Partial<ScheduleEdit>[]): Extras => ({
 })
 
 describe('4 ноября — выходной для всех', () => {
-  it('в overrides.json выходной только 4 ноября', () => {
-    expect((overrides as Overrides).days_off).toEqual([{ date: '2026-11-04', title: 'День народного единства', title_en: 'National Unity Day' }])
+  it('в overrides.json есть 4 ноября и новогодние праздники 2026/27', () => {
+    const daysOff = (overrides as Overrides).days_off ?? []
+    expect(daysOff[0]).toEqual({ date: '2026-11-04', title: 'День народного единства', title_en: 'National Unity Day' })
+    for (const iso of ['2026-11-04', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08']) {
+      expect(daysOff.some((d) => d.date === iso)).toBe(true)
+    }
     expect(groups.dayOff(NOV4)?.title).toBe('День народного единства')
-    for (const iso of ['2026-10-28', '2026-11-11', '2026-11-03', '2026-11-05', '2026-12-31']) expect(groups.dayOff(dayFromIso(iso))).toBeNull()
+    const jan2 = dayLessons(groups, 'b1-mb-mp-1', dayFromIso('2027-01-02'), NO_EXTRAS)
+    expect(jan2.lessons).toEqual([])
+    expect(jan2.dayOff?.title).toBe('Новогодние каникулы')
+    for (const iso of ['2026-10-28', '2026-11-11', '2026-11-03', '2026-11-05', '2026-12-30']) expect(groups.dayOff(dayFromIso(iso))).toBeNull()
   })
 
   it('у групп 4.11 пар нет, а 28.10 и 11.11 (тоже среды) — на месте', () => {

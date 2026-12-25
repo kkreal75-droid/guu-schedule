@@ -4,14 +4,32 @@
   "_thursday": "Четверг 1-1 целиком — в overrides/thursday.json (заменяет все пары ГУУ в этот день).",
 
   "days_off": [
-    { "date": "2026-11-04", "title": "День народного единства", "title_en": "National Unity Day" }
+    { "date": "2026-11-04", "title": "День народного единства", "title_en": "National Unity Day" },
+    { "date": "2026-12-31", "title": "Выходной (перенос с 4 января)", "title_en": "Day off (New Year's Eve)" },
+    { "date": "2027-01-01", "title": "Новогодние каникулы", "title_en": "New Year holidays" },
+    { "date": "2027-01-02", "title": "Новогодние каникулы", "title_en": "New Year holidays" },
+    { "date": "2027-01-03", "title": "Новогодние каникулы", "title_en": "New Year holidays" },
+    { "date": "2027-01-04", "title": "Новогодние каникулы", "title_en": "New Year holidays" },
+    { "date": "2027-01-05", "title": "Новогодние каникулы", "title_en": "New Year holidays" },
+    { "date": "2027-01-06", "title": "Новогодние каникулы", "title_en": "New Year holidays" },
+    { "date": "2027-01-07", "title": "Рождество Христово", "title_en": "Orthodox Christmas" },
+    { "date": "2027-01-08", "title": "Новогодние каникулы", "title_en": "New Year holidays" },
+    { "date": "2027-02-22", "title": "Выходной (перенос с 20 февраля)", "title_en": "Day off (transferred from 20 Feb)" },
+    { "date": "2027-02-23", "title": "День защитника Отечества", "title_en": "Defender of the Fatherland Day" },
+    { "date": "2027-03-08", "title": "Международный женский день", "title_en": "International Women's Day" },
+    { "date": "2027-05-01", "title": "Праздник Весны и Труда", "title_en": "Spring and Labour Day" },
+    { "date": "2027-05-03", "title": "Выходной (перенос с 1 мая)", "title_en": "Day off (transferred from 1 May)" },
+    { "date": "2027-05-09", "title": "День Победы", "title_en": "Victory Day" },
+    { "date": "2027-05-10", "title": "Выходной (перенос с 9 мая)", "title_en": "Day off (transferred from 9 May)" },
+    { "date": "2027-06-12", "title": "День России", "title_en": "Russia Day" },
+    { "date": "2027-06-14", "title": "Выходной (перенос с 12 июня)", "title_en": "Day off (transferred from 12 June)" }
   ],
 
   "remove": [],
 
   "add": [
     { "group": "МБ(МП) 1-1", "weekday": 2, "start": "17:55", "end": "19:25",
-      "subject": "Второй иностранный язык", "kind": "Практика", "weeks": "1-18",
+      "subject": "Второй иностранный язык", "kind": "Практика", "weeks": "1-16",
       "teacher": "Цаболова", "room": "ЛК-416" },
     { "group": "МБ(МП) 1-1", "weekday": 2, "start": "10:40", "end": "12:10",
       "subject": "Немецкий язык (второй иностранный)", "kind": "Практика", "weeks": [12],
